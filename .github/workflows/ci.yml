@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: 18 # lockfile v3 wymaga npm 7+; Angular 9 buduje się z legacy OpenSSL
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund # npm ci odrzuca lockfile z optional deps (fsevents) na Linuksie
       - run: npx ng build --prod
         env:
           NODE_OPTIONS: --openssl-legacy-provider
