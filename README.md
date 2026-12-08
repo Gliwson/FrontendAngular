@@ -18,3 +18,13 @@ Do uruchomienia programu wymagane jest utworzenie zmiennych środowiskowych `con
 
 ![Mapa](images/image.png)
 ![Mapa_2](images/image2.png)
+
+## Konfiguracja
+
+Pliki `src/environments/environment.ts` i `environment.prod.ts` zawierają pola:
+`config` (URL API), `configURLGoogleSheets` (URL Google Sheets), `mapboxAccessToken` (publiczny token Mapbox, `pk.*`).
+Uzupełnij je własnymi wartościami; nie commituj tajnych kluczy.
+
+## Wymagania
+
+Angular 9 wymaga Node.js 10/12 (na nowszym Node build może wymagać `NODE_OPTIONS=--openssl-legacy-provider`). CI: `.github/workflows/ci.yml`.
