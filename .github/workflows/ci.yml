@@ -10,7 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 12 # Angular 9 wymaga Node 10/12
+          node-version: 18 # lockfile v3 wymaga npm 7+; Angular 9 buduje się z legacy OpenSSL
           cache: npm
       - run: npm ci
       - run: npx ng build --prod
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
